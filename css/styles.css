@@ -1,0 +1,65 @@
+body{
+    font-family:Arial;
+    margin:0;
+    padding:0;
+}
+
+.hero{
+    margin-top:50px;
+}
+
+img{
+    width:100%;
+}
+
+p{
+    font-size:14;
+}
+
+.card{
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.row{
+    width:1000px;
+}
+
+.container{
+    width:95%;
+}
+
+table{
+    width:500px;
+}
+
+div{
+    float:left;
+    width:100%;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px;
+}
+
+button:hover{
+    opacity:.8;
+}
+
+a{
+    text-decoration:none;
+}
+
+*{
+    outline:none;
+}
+
+h2{
+    color:#1d4ed8;
+}

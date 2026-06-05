@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validator Challenge - AW1</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+.slide{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:60px;
+    text-align:center;
+    border-bottom:1px solid #1e293b;
+}
+
+.slide:nth-child(even){
+    background:#111827;
+}
+
+.subtitle{
+    color:#94a3b8;
+    margin-bottom:15px;
+    font-size:1.1rem;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:30px;
+}
+
+h2{
+    font-size:3rem;
+    margin-bottom:30px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    width:100%;
+    max-width:1200px;
+}
+
+.card{
+
+    position:relative;
+
+    background:#1e293b;
+
+    border:1px solid #334155;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    transition:.3s;
+
+    cursor:pointer;
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#38bdf8;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.4);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#cbd5e1;
+}
+
+.tooltip{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:110%;
+
+    transform:translateX(-50%);
+
+    width:380px;
+
+    background:#1e1e1e;
+
+    border-left:4px solid #38bdf8;
+
+    border-radius:10px;
+
+    padding:15px;
+
+    text-align:left;
+
+    font-family:Consolas, monospace;
+
+    font-size:.8rem;
+
+    white-space:pre-wrap;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+
+    z-index:999;
+}
+
+.card:hover .tooltip{
+
+    opacity:1;
+
+    visibility:visible;
+}
+
+.checklist{
+
+    background:#1e293b;
+
+    border-radius:16px;
+
+    padding:30px;
+
+    width:900px;
+
+    max-width:90%;
+
+    text-align:left;
+}
+
+.checklist li{
+    margin:12px 0;
+}
+
+footer{
+
+    margin-top:40px;
+
+    color:#94a3b8;
+}
+
+.code-title{
+    color:#38bdf8;
+    margin-bottom:10px;
+    display:block;
+}
+
+</style>
+
+</head>
+<body>
+
+<section class="slide">
+
+<p class="subtitle">Aplicaciones Web I</p>
+
+<h1>🚨 VALIDATOR CHALLENGE</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>HTML</h3>
+<p>Errores ocultos</p>
+
+<div class="tooltip">
+<span class="code-title">DOCTYPE obsoleto</span>
+
+&lt;!DOCTYPE HTML PUBLIC
+"-//W3C//DTD HTML 4.01 Transitional//EN"&gt;
+
+HTML5 utiliza:
+
+&lt;!DOCTYPE html&gt;
+</div>
+</div>
+
+<div class="card">
+<h3>CSS</h3>
+<p>Malas prácticas</p>
+
+<div class="tooltip">
+<span class="code-title">font-size inválido</span>
+
+p{
+    font-size:14;
+}
+
+Debe tener unidad:
+
+font-size:14px;
+</div>
+</div>
+
+<div class="card">
+<h3>JavaScript</h3>
+<p>Código heredado</p>
+
+<div class="tooltip">
+<span class="code-title">document.write()</span>
+
+document.write(
+"Gracias por registrarte"
+);
+
+Puede destruir el DOM.
+</div>
+</div>
+
+</div>
+
+<footer>
+W3 Validator · Lighthouse · DevTools
+</footer>
+
+</section>
+
+<section class="slide">
+
+<p class="subtitle">HTML Deprecated</p>
+
+<h2>📄 ETIQUETAS OBSOLETAS</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>&lt;center&gt;</h3>
+
+<div class="tooltip">
+&lt;center&gt;
+    &lt;h1&gt;TechNova AI&lt;/h1&gt;
+&lt;/center&gt;
+
+Usar CSS:
+text-align:center;
+</div>
+
+<p>Centrado antiguo</p>
+</div>
+
+<div class="card">
+<h3>&lt;font&gt;</h3>
+
+<div class="tooltip">
+&lt;font size="5"&gt;
+Texto
+&lt;/font&gt;
+
+Usar CSS.
+</div>
+
+<p>Formato obsoleto</p>
+</div>
+
+<div class="card">
+<h3>&lt;marquee&gt;</h3>
+
+<div class="tooltip">
+&lt;marquee&gt;
+🔥 Ofertas del día 🔥
+&lt;/marquee&gt;
+
+Etiqueta eliminada.
+</div>
+
+<p>Animación antigua</p>
+</div>
+
+<div class="card">
+<h3>bgcolor</h3>
+
+<div class="tooltip">
+&lt;body bgcolor="#f8fafc"&gt;
+
+Usar CSS:
+background-color
+</div>
+
+<p>Atributo antiguo</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="slide">
+
+<p class="subtitle">Imágenes</p>
+
+<h2>🖼 MULTIMEDIA</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Imagen rota</h3>
+
+<div class="tooltip">
+&lt;img src="https://www.imdb.com/es/title/tt0446466/"&gt;
+
+src debe apuntar
+a una imagen,
+no a una página web.
+</div>
+
+<p>No carga</p>
+</div>
+
+<div class="card">
+<h3>Sin alt</h3>
+
+<div class="tooltip">
+&lt;img src="hero.jpg"&gt;
+
+Falta:
+
+alt="Descripción"
+</div>
+
+<p>Accesibilidad</p>
+</div>
+
+<div class="card">
+<h3>Iframe</h3>
+
+<div class="tooltip">
+&lt;iframe
+src="https://example.com"&gt;
+
+Falta:
+
+title="..."
+</div>
+
+<p>Sin title</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="slide">
+
+<p class="subtitle">Formularios</p>
+
+<h2>📝 FORMULARIOS</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Input texto</h3>
+
+<div class="tooltip">
+&lt;input type="text"&gt;
+
+Debe tener:
+
+&lt;label&gt;
+</div>
+
+<p>Sin label</p>
+</div>
+
+<div class="card">
+<h3>Input email</h3>
+
+<div class="tooltip">
+&lt;input type="email"&gt;
+
+Sin asociación
+a una etiqueta.
+</div>
+
+<p>Accesibilidad</p>
+</div>
+
+<div class="card">
+<h3>Validación</h3>
+
+<div class="tooltip">
+No existe:
+
+required
+
+pattern
+
+minlength
+</div>
+
+<p>Experiencia usuario</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="slide">
+
+<p class="subtitle">Bootstrap</p>
+
+<h2>🎨 GRID ROTO</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>col-8 + col-8</h3>
+
+<div class="tooltip">
+&lt;div class="col-8"&gt;
+&lt;/div&gt;
+
+&lt;div class="col-8"&gt;
+&lt;/div&gt;
+
+8 + 8 = 16
+
+Bootstrap trabaja con 12.
+</div>
+
+<p>Layout inconsistente</p>
+</div>
+
+<div class="card">
+<h3>col-4 + col-4 + col-5</h3>
+
+<div class="tooltip">
+4 + 4 + 5 = 13
+
+Supera el grid.
+</div>
+
+<p>Fila excedida</p>
+</div>
+
+<div class="card">
+<h3>btn-block</h3>
+
+<div class="tooltip">
+class="btn btn-primary
+btn-block"
+
+Bootstrap 5 eliminó
+btn-block.
+</div>
+
+<p>Clase eliminada</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="slide">
+
+<p class="subtitle">CSS</p>
+
+<h2>🎯 CSS PROBLEMÁTICO</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>font-size</h3>
+
+<div class="tooltip">
+p{
+    font-size:14;
+}
+
+Falta px.
+</div>
+
+<p>Unidad ausente</p>
+</div>
+
+<div class="card">
+<h3>float</h3>
+
+<div class="tooltip">
+div{
+    float:left;
+}
+
+Hoy se usa:
+
+Flexbox
+Grid
+</div>
+
+<p>Layout antiguo</p>
+</div>
+
+<div class="card">
+<h3>outline:none</h3>
+
+<div class="tooltip">
+*{
+    outline:none;
+}
+
+Rompe navegación
+por teclado.
+</div>
+
+<p>Accesibilidad</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="slide">
+
+<p class="subtitle">JavaScript</p>
+
+<h2>⚡ JAVASCRIPT HEREDADO</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>document.write()</h3>
+
+<div class="tooltip">
+document.write(
+"Gracias"
+)
+
+Mala práctica.
+</div>
+
+<p>Destruye DOM</p>
+</div>
+
+<div class="card">
+<h3>Variables globales</h3>
+
+<div class="tooltip">
+cantidad = 10;
+precio = 99;
+
+Sin let ni const.
+</div>
+
+<p>Scope incorrecto</p>
+</div>
+
+<div class="card">
+<h3>onclick</h3>
+
+<div class="tooltip">
+&lt;button
+onclick="comprar()"&gt;
+
+Usar:
+
+addEventListener()
+</div>
+
+<p>Evento inline</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="slide">
+
+<p class="subtitle">Actividad</p>
+
+<h2>🏆 DESAFÍO FINAL</h2>
+
+<div class="checklist">
+
+<ul>
+
+<li>☐ Encontrar 5 errores HTML</li>
+<li>☐ Encontrar 5 errores CSS</li>
+<li>☐ Encontrar 5 errores JavaScript</li>
+<li>☐ Encontrar 5 errores Bootstrap</li>
+<li>☐ Encontrar 5 errores de accesibilidad</li>
+<li>☐ Ejecutar W3 Validator</li>
+<li>☐ Revisar Lighthouse</li>
+<li>☐ Documentar soluciones</li>
+<li>☐ Corregir sin romper el diseño</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section class="slide">
+
+<p class="subtitle">Conclusión</p>
+
+<h2>📌 IDEA PRINCIPAL</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Funciona</h3>
+<p>No significa calidad</p>
+</div>
+
+<div class="card">
+<h3>Valida</h3>
+<p>Antes de publicar</p>
+</div>
+
+<div class="card">
+<h3>Estándares</h3>
+<p>Importan</p>
+</div>
+
+</div>
+
+<footer>
+Aplicaciones Web I · Validator Challenge
+</footer>
+
+</section>
+
+</body>
+</html>
